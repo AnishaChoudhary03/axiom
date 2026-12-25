@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f4ec" />
+    <title>Fieldnotes — assignment planner</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Fieldnotes home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M20 33V17M20 23C11 23 8 17 8 10c7 0 12 3 12 13ZM20 19c0-8 5-12 12-12 0 7-3 12-12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 32h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span>fieldnotes<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="nav-label">YOUR SPACE</div>
+        <nav class="nav-links">
+          <button class="nav-link is-selected" data-filter="all"><span class="nav-icon">▦</span> My assignments <span class="nav-count" id="nav-all">0</span></button>
+          <button class="nav-link" data-filter="active"><span class="nav-icon">◷</span> In progress <span class="nav-count" id="nav-active">0</span></button>
+          <button class="nav-link" data-filter="completed"><span class="nav-icon">✓</span> Completed <span class="nav-count" id="nav-completed">0</span></button>
+        </nav>
+
+        <div class="nav-label subject-label">SUBJECTS</div>
+        <div class="subject-list">
+          <button class="subject-link" data-subject="Biology"><span class="subject-dot dot-sage"></span> Biology</button>
+          <button class="subject-link" data-subject="Literature"><span class="subject-dot dot-rose"></span> Literature</button>
+          <button class="subject-link" data-subject="Mathematics"><span class="subject-dot dot-gold"></span> Mathematics</button>
+          <button class="subject-link" data-subject="History"><span class="subject-dot dot-blue"></span> History</button>
+        </div>
+
+        <div class="sidebar-note">
+          <span class="note-spark" aria-hidden="true">✳</span>
+          <p class="note-title">A little reminder</p>
+          <p class="note-copy">Small steps still move you forward. Keep going at your own pace.</p>
+          <span class="note-flower" aria-hidden="true">✿</span>
+        </div>
+
+        <div class="profile">
+          <div class="avatar">S</div>
+          <div><strong>Sam Rivera</strong><span>Spring semester</span></div>
+          <span class="profile-menu" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>MY SPACE</span><span class="crumb-slash">/</span><span id="current-view">ALL ASSIGNMENTS</span></div>
+          <div class="topbar-right">
+            <span class="today-label" id="today-label"></span>
+            <button class="icon-button" id="search-toggle" aria-label="Search assignments" title="Search assignments">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="welcome">
+          <div class="welcome-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR STUDY GARDEN</p>
+            <h1>Your semester,<br /><em>in bloom.</em></h1>
+            <p class="welcome-text">A little progress each day adds up to something wonderful.</p>
+          </div>
+          <div class="sun-illustration" aria-hidden="true">
+            <span class="sun-ring"></span><span class="sun-core"></span>
+            <span class="sun-leaf leaf-one"></span><span class="sun-leaf leaf-two"></span>
+            <span class="sun-leaf leaf-three"></span><span class="sun-leaf leaf-four"></span>
+            <span class="sun-stem"></span>
+            <span class="sun-caption">GROW AT YOUR<br />OWN PACE</span>
+          </div>
+        </section>
+
+        <section class="overview" aria-label="Assignment overview">
+          <div class="overview-heading">
+            <div><p class="eyebrow">A CLEAR VIEW</p><h2>Your progress</h2></div>
+            <span class="semester-chip"><span class="chip-dot"></span> Spring semester</span>
+          </div>
+          <div class="overview-grid">
+            <div class="progress-card">
+              <div class="progress-copy">
+                <span class="metric-label">OVERALL PROGRESS</span>
+                <div class="metric-value"><span id="progress-percent">0</span><small>%</small></div>
+                <p><strong id="progress-completed">0 of 0</strong> assignments complete</p>
+              </div>
+              <div class="progress-ring" id="progress-ring" role="img" aria-label="0% complete"><div><span id="ring-number">0%</span><small>DONE</small></div></div>
+              <span class="progress-sprig" aria-hidden="true">✳</span>
+            </div>
+            <div class="stat-card due-stat">
+              <span class="stat-icon">⌁</span><span class="metric-label">UP NEXT</span>
+              <strong class="stat-number" id="due-soon-count">0</strong><span class="stat-caption">due this week</span>
+              <span class="stat-decoration" aria-hidden="true">✿</span>
+            </div>
+            <div class="stat-card done-stat">
+              <span class="stat-icon">✳</span><span class="metric-label">LOVELY WORK</span>
+              <strong class="stat-number" id="done-count">0</strong><span class="stat-caption">tasks completed</span>
+              <span class="stat-decoration" aria-hidden="true">✦</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="assignments-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">ONE THING AT A TIME</p><h2 id="list-title">Your assignments <span class="heading-count" id="assignment-count">0</span></h2></div>
+            <button class="add-button" id="open-form"><span>＋</span> Add assignment</button>
+          </div>
+          <label class="search-box" id="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg><input id="search-input" type="search" placeholder="Find an assignment..." /></label>
+          <div class="assignment-list" id="assignment-list" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-flower" aria-hidden="true">✿</span>
+            <h3>Room for something new</h3>
+            <p>No assignments here just yet. Add one and let your progress take root.</p>
+            <button class="text-button" id="empty-add">＋ Add an assignment</button>
+          </div>
+        </section>
+        <footer class="page-footer"><span>MADE FOR THE LITTLE WINS</span><span>✳</span><span>ONE DAY AT A TIME</span></footer>
+      </main>
+
+      <aside class="right-rail" aria-label="Study inspiration">
+        <div class="rail-date"><span class="date-flower">✿</span><div><span id="rail-weekday"></span><strong id="rail-date"></strong></div></div>
+        <div class="week-card">
+          <div class="rail-heading"><div><p class="eyebrow">THE WEEK AHEAD</p><h3>Due soon</h3></div><span class="week-sprig">✳</span></div>
+          <div id="upcoming-list" class="upcoming-list"></div>
+          <p id="no-upcoming" class="no-upcoming" hidden>Clear skies ahead. Enjoy the breathing room.</p>
+        </div>
+        <div class="quote-card">
+          <span class="quote-mark">“</span>
+          <blockquote>How we spend our days is, of course, how we spend our lives.</blockquote>
+          <span class="quote-author">— ANNIE DILLARD</span>
+          <span class="quote-flower" aria-hidden="true">✿</span>
+        </div>
+        <div class="rail-tip"><span class="tip-icon">☼</span><p><strong>Try this</strong><br />Take a five-minute stretch break between study sessions.</p></div>
+      </aside>
+    </div>
+
+    <dialog class="assignment-dialog" id="assignment-dialog">
+      <form id="assignment-form">
+        <div class="dialog-top"><div><p class="eyebrow">PLANT A NEW SEED</p><h2 id="dialog-title">Add an assignment</h2></div><button type="button" class="close-button" id="close-form" aria-label="Close">×</button></div>
+        <label>Assignment name<input name="title" required maxlength="90" placeholder="e.g. Chapter 4 reading notes" /></label>
+        <div class="form-row">
+          <label>Subject<select name="subject" required><option>Biology</option><option>Literature</option><option>Mathematics</option><option>History</option><option>Other</option></select></label>
+          <label>Due date<input name="dueDate" type="date" required /></label>
+        </div>
+        <label>Priority<select name="priority"><option value="medium">Growing steadily</option><option value="high">Needs attention</option><option value="low">Taking its time</option></select></label>
+        <label>Notes <span class="optional">(optional)</span><textarea name="notes" rows="3" maxlength="240" placeholder="Add a detail to remember..."></textarea></label>
+        <button class="submit-button" type="submit">Add to my garden <span>✳</span></button>
+      </form>
+    </dialog>
+  </body>
+</html>
